@@ -1,0 +1,17 @@
+pkgbase = f2fs-gc
+	pkgdesc = Automatic F2FS garbage collection timer
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/LLJY/f2fs-gc
+	install = f2fs-gc.install
+	arch = any
+	license = GPL2
+	depends = bash
+	source = f2fs-gc.sh::https://raw.githubusercontent.com/LLJY/f2fs-gc/master/f2fs-gc.sh
+	source = f2fs-gc.service::https://raw.githubusercontent.com/LLJY/f2fs-gc/master/f2fs-gc.service
+	source = f2fs-gc.timer::https://raw.githubusercontent.com/LLJY/f2fs-gc/master/f2fs-gc.timer
+	sha256sums = 566eb5aabbab2b9058a6c75ecd986230f769d101df7db947726ac40ed68852cb
+	sha256sums = 38615dc9db62f6fee0745b9ba2d25aabaee5f074f4f38b31f4101324b2ef77b6
+	sha256sums = cd252a6378363922b82ed7ffd86c63ce9e8e94b769ecd14a190aa00fb5d34f3e
+
+pkgname = f2fs-gc

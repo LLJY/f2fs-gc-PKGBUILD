@@ -1,0 +1,21 @@
+post_install() {
+    echo ":: Reloading systemd..."
+    systemctl daemon-reload 2>/dev/null || true
+    
+    echo ":: Enabling f2fs-gc.timer..."
+    systemctl enable --now f2fs-gc.timer 2>/dev/null || true
+    
+    echo ""
+    echo ":: f2fs-gc installed!"
+    echo ":: Timer runs every 8 hours when dirty segments > 100"
+    echo ":: Check status: systemctl status f2fs-gc.timer"
+}
+
+post_upgrade() {
+    systemctl daemon-reload 2>/dev/null || true
+}
+
+post_remove() {
+    systemctl disable --now f2fs-gc.timer 2>/dev/null || true
+    systemctl daemon-reload 2>/dev/null || true
+}
